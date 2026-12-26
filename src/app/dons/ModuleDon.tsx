@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Rib } from "@/components/Rib";
 import { site, xpf } from "@/lib/config";
 
 const montants = [1000, 3000, 5000, 10000];
+const ligne = "flex min-h-12 cursor-pointer items-center gap-3 border-b border-filet text-lg";
+const bouton = "flex min-h-14 items-center justify-center rounded-[18px] px-6 text-lg font-semibold";
 
 export function ModuleDon() {
   const [mensuel, setMensuel] = useState(false);
@@ -12,90 +15,76 @@ export function ModuleDon() {
   const [virement, setVirement] = useState(false);
 
   const valeur = autre ? Number(autre.replace(/\D/g, "")) || 0 : montant;
-  const resume = `${xpf(valeur)}${mensuel ? " / mois" : ""}`;
-
-  const segment = (actif: boolean) =>
-    `flex-1 min-h-11 rounded-full text-sm font-semibold ${actif ? "bg-ecume text-nuit" : "text-brume"}`;
 
   return (
-    <div className="flex flex-col gap-5 rounded-3xl bg-nuit-2 p-5">
-      <div role="group" aria-label="Fréquence du don" className="flex rounded-full bg-nuit-3 p-1">
-        <button type="button" aria-pressed={!mensuel} onClick={() => setMensuel(false)} className={segment(!mensuel)}>Une fois</button>
-        <button type="button" aria-pressed={mensuel} onClick={() => setMensuel(true)} className={segment(mensuel)}>Chaque mois</button>
-      </div>
+    <div className="flex flex-col gap-7">
+      <fieldset>
+        <legend className="mb-2 font-semibold">Vous donnez</legend>
+        <div className="flex flex-col">
+          {[false, true].map((m) => (
+            <label key={String(m)} className={ligne}>
+              <input type="radio" name="frequence" checked={mensuel === m} onChange={() => setMensuel(m)} className="h-5 w-5 accent-roi" />
+              {m ? "Chaque mois" : "Une fois"}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[13px] text-gris-lagon">Montant</span>
-        <div role="group" aria-label="Montant du don" className="grid grid-cols-2 gap-2.5">
-          {montants.map((m) => {
-            const actif = !autre && m === montant;
-            return (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={actif}
-                onClick={() => {
+      <fieldset>
+        <legend className="mb-2 font-semibold">Montant</legend>
+        <div className="flex flex-col">
+          {montants.map((m) => (
+            <label key={m} className={ligne}>
+              <input
+                type="radio"
+                name="montant"
+                checked={!autre && m === montant}
+                onChange={() => {
                   setMontant(m);
                   setAutre("");
                 }}
-                className={`min-h-14 rounded-2xl font-titre text-lg font-bold ${
-                  actif ? "border-2 border-ecume bg-ecume text-nuit" : "border border-bord text-ecume"
-                }`}
-              >
-                {xpf(m)}
-              </button>
-            );
-          })}
+                className="h-5 w-5 accent-roi"
+              />
+              {xpf(m)}
+            </label>
+          ))}
         </div>
-        <label className="flex flex-col gap-1.5 text-[13px] text-gris-lagon">
-          Autre montant (XPF)
+        <label className="mt-6 flex flex-col gap-2 font-semibold">
+          Autre montant, en F CFP
           <input
             inputMode="numeric"
             value={autre}
             onChange={(e) => setAutre(e.target.value)}
-            placeholder="Ex. 2 500"
-            className="min-h-12 rounded-xl border border-bord bg-nuit px-3.5 text-base text-ecume"
+            placeholder="2 500"
+            className="min-h-12 w-full border-0 border-b-2 border-encre bg-ciel-pale px-3 text-lg font-normal text-encre"
           />
         </label>
-      </div>
+      </fieldset>
 
-      <div className="flex flex-col gap-2.5">
-        <span className="text-[13px] text-gris-lagon">Moyen de paiement</span>
-        <button
-          type="button"
-          disabled
-          className="flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-lagon text-[15px] font-bold text-nuit disabled:opacity-60"
-        >
-          Carte bancaire · {resume} <span className="text-xs font-semibold">(bientôt)</span>
+      <div className="-mx-5 flex flex-col gap-4 bg-ciel px-5 py-6 sm:mx-0">
+        <p className="flex items-baseline justify-between gap-4" aria-live="polite">
+          <span className="whitespace-nowrap text-lg font-semibold">Votre don</span>
+          <span className="large text-right text-2xl">{xpf(valeur)}{mensuel ? " par mois" : ""}</span>
+        </p>
+        <button type="button" aria-expanded={virement} onClick={() => setVirement((v) => !v)} className={`${bouton} bg-encre text-white hover:bg-roi`}>
+          Donner par virement
         </button>
+        {virement && (
+          <div className="flex flex-col gap-3 text-lg">
+            {site.iban ? (
+              <Rib libelle={`DON ${mensuel ? "MENSUEL " : ""}+ votre nom`} />
+            ) : (
+              <p>Demandez le RIB à la radio au 40 81 97 97.</p>
+            )}
+            {mensuel && <p className="text-base">Pour un don chaque mois, demandez un virement permanent à votre banque.</p>}
+          </div>
+        )}
         {site.urlDonPaypal ? (
-          <a
-            href={site.urlDonPaypal}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-12 items-center justify-center rounded-2xl border border-bord text-sm font-semibold text-ecume no-underline hover:bg-nuit"
-          >
+          <a href={site.urlDonPaypal} target="_blank" rel="noopener noreferrer" className={`${bouton} bg-white text-encre`}>
             Donner avec PayPal
           </a>
         ) : (
-          <button type="button" disabled className="min-h-12 rounded-2xl border border-bord text-sm font-semibold text-ecume opacity-60">
-            PayPal (bientôt)
-          </button>
-        )}
-        <button
-          type="button"
-          aria-expanded={virement}
-          onClick={() => setVirement((v) => !v)}
-          className="min-h-12 rounded-2xl border border-bord text-sm font-semibold text-ecume hover:bg-nuit"
-        >
-          Virement bancaire
-        </button>
-        {virement && (
-          <div className="flex flex-col gap-1 rounded-2xl bg-nuit-3 p-4 text-sm text-brume">
-            <span>IBAN : {site.iban || "[IBAN DE LA RADIO]"}</span>
-            <span>Libellé : DON {mensuel ? "MENSUEL" : ""} + votre nom</span>
-            <span>Montant : {resume}</span>
-          </div>
+          <p>Le paiement par carte et par PayPal arrive bientôt.</p>
         )}
       </div>
     </div>
