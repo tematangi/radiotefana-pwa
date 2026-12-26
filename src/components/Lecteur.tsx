@@ -93,60 +93,14 @@ export function LecteurProvider({ children }: { children: ReactNode }) {
 export function texteEtat(etat: Etat) {
   switch (etat) {
     case "lecture":
-      return "Lecture en cours";
+      return "Vous écoutez le direct";
     case "chargement":
       return "Connexion au direct…";
     case "erreur":
-      return "Flux indisponible, réessayez";
+      return "Le direct est coupé pour le moment. Réessayez plus tard.";
     case "indisponible":
       return "Le direct arrive bientôt";
     default:
-      return "Appuyez pour écouter";
+      return "Appuyez sur le O pour écouter";
   }
-}
-
-export function BoutonLecture({ grand = false }: { grand?: boolean }) {
-  const { etat, basculer } = useLecteur();
-  const enLecture = etat === "lecture" || etat === "chargement";
-  const taille = grand ? "h-[72px] w-[72px]" : "h-11 w-11";
-  const icone = grand ? 28 : 18;
-  return (
-    <button
-      type="button"
-      onClick={basculer}
-      disabled={etat === "indisponible"}
-      aria-label={enLecture ? "Mettre en pause" : "Écouter le direct"}
-      className={`${taille} flex shrink-0 items-center justify-center rounded-full bg-lagon text-nuit transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50`}
-    >
-      {enLecture ? (
-        <svg width={icone} height={icone} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <rect x="6" y="5" width="4" height="14" rx="1" />
-          <rect x="14" y="5" width="4" height="14" rx="1" />
-        </svg>
-      ) : (
-        <svg width={icone} height={icone} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-      )}
-    </button>
-  );
-}
-
-// Petite barre « En direct » affichée sur toutes les pages sauf l'accueil
-export function MiniLecteur() {
-  const { etat } = useLecteur();
-  return (
-    <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-2">
-      <BoutonLecture />
-      <div className="flex min-w-0 flex-col">
-        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-hibiscus-clair">
-          <span className="h-2 w-2 rounded-full bg-hibiscus" aria-hidden="true" />
-          En direct
-        </span>
-        <span className="truncate text-sm text-brume" aria-live="polite">
-          {texteEtat(etat)}
-        </span>
-      </div>
-    </div>
-  );
 }

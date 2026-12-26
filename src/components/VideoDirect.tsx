@@ -9,27 +9,19 @@ import { enregistrerConsentement, useConsentement } from "@/lib/consentement";
 export function VideoDirect() {
   const accord = useConsentement() === "oui";
 
-  if (!site.urlVideo) {
-    return (
-      <div className="flex h-52 flex-col items-center justify-center gap-2 rounded-3xl border border-dashed border-bord bg-nuit-3 px-6 text-center text-gris-lagon">
-        <IconeCamera />
-        <span className="text-sm">Le direct vidéo du studio arrive bientôt.</span>
-      </div>
-    );
-  }
+  if (!site.urlVideo) return null;
 
   if (!accord) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-bord bg-nuit-3 px-6 py-8 text-center text-gris-lagon">
-        <IconeCamera />
-        <p className="text-sm">
+      <div className="flex flex-col items-start gap-4 bg-ciel-pale px-5 py-6">
+        <p className="text-lg">
           Le lecteur vidéo est fourni par un service externe qui utilise des cookies.{" "}
-          <Link href="/mentions-legales#cookies" className="text-lagon-clair">En savoir plus</Link>
+          <Link href="/mentions-legales#cookies" className="underline underline-offset-4">En savoir plus</Link>
         </p>
         <button
           type="button"
           onClick={() => enregistrerConsentement("oui")}
-          className="min-h-11 rounded-full bg-ecume px-5 text-sm font-semibold text-nuit"
+          className="min-h-11 rounded-[18px] bg-encre px-5 text-lg font-semibold text-white"
         >
           Afficher la vidéo
         </button>
@@ -38,7 +30,7 @@ export function VideoDirect() {
   }
 
   return (
-    <div className="aspect-video overflow-hidden rounded-3xl bg-nuit-3">
+    <div className="aspect-video overflow-hidden bg-encre">
       <iframe
         src={site.urlVideo}
         title="Direct vidéo du studio de Radio Tefana"
@@ -47,14 +39,5 @@ export function VideoDirect() {
         allowFullScreen
       />
     </div>
-  );
-}
-
-function IconeCamera() {
-  return (
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="6" width="13" height="12" rx="2" />
-      <path d="M16 10l5-3v10l-5-3z" />
-    </svg>
   );
 }

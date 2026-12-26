@@ -8,14 +8,14 @@ export function ChoixCookies() {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => enregistrerConsentement("oui")} className="min-h-11 rounded-full bg-nuit px-4 text-sm font-semibold text-ecume">
+        <button type="button" onClick={() => enregistrerConsentement("oui")} className="min-h-11 rounded-[18px] bg-encre px-5 text-lg font-semibold text-white hover:bg-roi">
           Tout accepter
         </button>
-        <button type="button" onClick={() => enregistrerConsentement("non")} className="min-h-11 rounded-full border border-nuit px-4 text-sm font-semibold text-nuit">
+        <button type="button" onClick={() => enregistrerConsentement("non")} className="min-h-11 rounded-[18px] border-2 border-encre px-5 text-lg font-semibold">
           Tout refuser
         </button>
       </div>
-      <p className="text-sm text-tapa-2" aria-live="polite">
+      <p className="text-lg" aria-live="polite">
         Votre choix actuel :{" "}
         <strong>
           {choix === "oui" ? "vidéos autorisées" : choix === "non" ? "vidéos refusées" : "aucun choix enregistré (vidéos bloquées)"}
