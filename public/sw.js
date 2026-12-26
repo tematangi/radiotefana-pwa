@@ -1,6 +1,6 @@
 // Service worker de Radio Tefana : garde les pages en cache pour un
 // démarrage rapide. Le flux audio n'est jamais mis en cache.
-const CACHE = "tefana-v1";
+const CACHE = "tefana-v2";
 const PAGES = ["/", "/histoire", "/communiques", "/dons", "/mentions-legales"];
 
 self.addEventListener("install", (e) => {
