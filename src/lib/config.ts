@@ -4,14 +4,17 @@
 
 export const site = {
   nom: "Radio Tefana",
-  sousTitre: "Te Reo o Tefana · Faa'a",
+  sousTitre: "Te Reo o Tefana, Faa'a",
   urlFlux: process.env.NEXT_PUBLIC_STREAM_URL ||
     "https://hosting.radiomedia.fr:3485/stream",
   urlFacebook:
     process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "https://www.facebook.com/",
   urlVideo: process.env.NEXT_PUBLIC_VIDEO_EMBED_URL ?? "",
   emailContact: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  // Compte public de l'association, pour les dons et les communiqués
+  titulaire: "ASS TE REO O TEFANA",
   iban: process.env.NEXT_PUBLIC_IBAN ?? "",
+  bic: process.env.NEXT_PUBLIC_BIC ?? "",
   urlDonPaypal: process.env.NEXT_PUBLIC_PAYPAL_DONATE_URL ?? "",
 };
 
@@ -32,5 +35,5 @@ export function calculCommunique(passages: number) {
 }
 
 export function xpf(n: number) {
-  return `${Math.round(n).toLocaleString("fr-FR").replace(/ | /g, " ")} XPF`;
+  return `${Math.round(n).toLocaleString("fr-FR").replace(/ | /g, " ")} F CFP`;
 }
