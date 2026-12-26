@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Rib } from "@/components/Rib";
 import { calculCommunique, site, tarifCommunique, xpf } from "@/lib/config";
 
 const types = [
@@ -11,8 +12,8 @@ const types = [
 ] as const;
 
 const champ =
-  "min-h-12 rounded-xl border border-[#C8B193] bg-[#FBF7F1] px-3.5 text-base text-tapa";
-const etiquette = "flex flex-col gap-1.5 text-[13px] font-semibold text-tapa-2";
+  "min-h-12 w-full border-0 border-b-2 border-encre bg-ciel-pale px-3 text-lg font-normal text-encre";
+const etiquette = "flex min-w-0 flex-col gap-2 text-base font-semibold text-encre";
 
 function nouvelleReference() {
   const d = new Date();
@@ -55,26 +56,26 @@ export function FormulaireCommunique() {
 
   if (envoye) {
     return (
-      <div className="flex flex-col gap-3 rounded-3xl border border-[#E6D6BF] bg-white p-5" role="status">
-        <h2 className="font-titre text-xl font-bold">Māuruuru, c&apos;est noté</h2>
-        <p className="text-sm leading-relaxed text-tapa-2">
+      <div className="flex flex-col gap-4 text-lg" role="status">
+        <h2 className="large text-3xl">Māuruuru, c&apos;est noté</h2>
+        <p className="leading-relaxed">
           Votre référence : <strong>{envoye.ref}</strong>. Gardez-la, elle vous sera demandée.
         </p>
-        {type.payant ? (
-          <div className="flex flex-col gap-1.5 rounded-2xl bg-[#FCEDE4] p-4 text-sm text-tapa-2">
-            <span className="font-bold text-[#7A3A1E]">Montant à virer : {xpf(envoye.total)} TTC</span>
-            <span>IBAN : {site.iban || "[IBAN DE LA RADIO]"}</span>
-            <span>Indiquez la référence <strong>{envoye.ref}</strong> dans le libellé du virement. Diffusion dès réception.</span>
+        {!site.emailContact ? (
+          // Tant que rien ne part à la rédaction, on ne demande aucun paiement
+          <p className="leading-relaxed">[Démo : l&apos;e-mail de la rédaction n&apos;est pas réglé, rien n&apos;a été envoyé. Ne faites pas de virement.]</p>
+        ) : type.payant ? (
+          <div className="-mx-5 flex flex-col gap-2 bg-ciel px-5 py-6 sm:mx-0">
+            <span className="font-semibold">Montant à virer : {xpf(envoye.total)} TTC</span>
+            {site.iban ? <Rib libelle={envoye.ref} /> : <span>Demandez le RIB à la radio au 40 81 97 97 et indiquez votre référence dans le libellé.</span>}
+            <span>Diffusion dès réception du virement.</span>
           </div>
         ) : (
-          <p className="rounded-2xl bg-[#DDF3EF] p-4 text-sm text-[#23423F]">
+          <p className="leading-relaxed">
             En tant que partenaire, votre communiqué est transmis directement à la rédaction.
           </p>
         )}
-        {!site.emailContact && (
-          <p className="text-xs text-tapa-3">[Démo : l&apos;adresse e-mail de la rédaction n&apos;est pas encore réglée, rien n&apos;a été envoyé.]</p>
-        )}
-        <button type="button" onClick={() => setEnvoye(null)} className="min-h-11 self-start rounded-full border border-nuit px-4 text-sm font-semibold text-nuit">
+        <button type="button" onClick={() => setEnvoye(null)} className="min-h-12 self-start font-semibold text-roi underline decoration-2 underline-offset-4">
           Déposer un autre communiqué
         </button>
       </div>
@@ -82,18 +83,16 @@ export function FormulaireCommunique() {
   }
 
   return (
-    <form onSubmit={envoyer} className="flex flex-col gap-4 rounded-3xl border border-[#E6D6BF] bg-white p-5">
+    <form onSubmit={envoyer} className="flex flex-col gap-7">
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-[13px] font-semibold text-tapa-2">Vous êtes</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <legend className="mb-2 text-base font-semibold">Vous êtes</legend>
+        <div className="flex flex-col">
           {types.map((t) => (
             <label
               key={t.id}
-              className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-sm font-semibold ${
-                t.id === typeId ? "border-2 border-nuit bg-nuit text-ecume" : "border border-[#C8B193] bg-[#FBF7F1] text-tapa"
-              }`}
+              className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-filet text-lg"
             >
-              <input type="radio" name="type" value={t.id} checked={t.id === typeId} onChange={() => setTypeId(t.id)} className="sr-only" />
+              <input type="radio" name="type" value={t.id} checked={t.id === typeId} onChange={() => setTypeId(t.id)} className="h-5 w-5 accent-roi" />
               {t.label}
             </label>
           ))}
@@ -112,7 +111,7 @@ export function FormulaireCommunique() {
         Texte du communiqué
         <textarea name="texte" required rows={5} placeholder="Ce que l'animateur lira à l'antenne" className={`${champ} py-3`} />
       </label>
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 gap-4">
         <label className={etiquette}>
           Du
           <input type="date" name="debut" required className={champ} />
@@ -124,40 +123,40 @@ export function FormulaireCommunique() {
       </div>
 
       {type.payant ? (
-        <div className="flex flex-col gap-3 rounded-2xl bg-[#FCEDE4] p-4">
-          <span className="font-bold text-[#7A3A1E]">
-            Communiqué payant · {xpf(tarifCommunique.prixPassageTTC)} TTC par passage
+        <div className="-mx-5 flex flex-col gap-4 bg-ciel px-5 py-6 sm:mx-0">
+          <span className="text-lg">
+            {xpf(tarifCommunique.prixPassageTTC)} TTC par passage
           </span>
           <div className="flex items-center gap-3">
-            <span className="flex-1 text-sm font-semibold text-tapa-2" id="lib-passages">Nombre de passages</span>
-            <button type="button" onClick={() => setPassages((p) => Math.max(1, p - 1))} aria-label="Un passage de moins" className="h-11 w-11 rounded-full border border-[#A07E5E] bg-white text-xl">−</button>
-            <output aria-labelledby="lib-passages" className="min-w-7 text-center font-titre text-2xl font-bold">{passages}</output>
-            <button type="button" onClick={() => setPassages((p) => p + 1)} aria-label="Un passage de plus" className="h-11 w-11 rounded-full border border-[#A07E5E] bg-white text-xl">+</button>
+            <span className="flex-1 text-lg font-semibold" id="lib-passages">Nombre de passages</span>
+            <button type="button" onClick={() => setPassages((p) => Math.max(1, p - 1))} aria-label="Un passage de moins" className="h-12 w-14 rounded-[18px] bg-white text-2xl font-semibold">−</button>
+            <output aria-labelledby="lib-passages" className="min-w-7 text-center large text-3xl">{passages}</output>
+            <button type="button" onClick={() => setPassages((p) => p + 1)} aria-label="Un passage de plus" className="h-12 w-14 rounded-[18px] bg-white text-2xl font-semibold">+</button>
           </div>
           {remise > 0 ? (
-            <div className="flex justify-between text-[13px] font-semibold text-[#0A4F4A]">
+            <div className="flex justify-between gap-4 text-base">
               <span>Remise 20 % dès 10 passages ({xpf(brut)})</span>
               <span>− {xpf(remise)}</span>
             </div>
           ) : (
-            <span className="text-xs text-tapa-3">−20 % sur le total à partir de 10 passages.</span>
+            <span className="text-base">−20 % sur le total à partir de 10 passages.</span>
           )}
-          <div className="flex items-baseline justify-between border-t border-[#EBC9B5] pt-2.5">
-            <span className="text-sm font-semibold text-tapa-2">Total à virer</span>
-            <span className="font-titre text-2xl font-extrabold text-[#7A3A1E]" aria-live="polite">{xpf(total)} TTC</span>
+          <div className="flex items-baseline justify-between gap-4 border-t-2 border-encre pt-4">
+            <span className="whitespace-nowrap font-semibold">Total à virer</span>
+            <span className="large whitespace-nowrap text-right text-xl sm:text-2xl" aria-live="polite">{xpf(total)} TTC</span>
           </div>
-          <span className="text-[13px] leading-relaxed text-tapa-2">
+          <span className="text-base leading-relaxed">
             Après envoi, vous recevez le RIB de la radio et une référence à indiquer sur votre virement. Diffusion dès réception du virement.
           </span>
         </div>
       ) : (
-        <div className="flex flex-col gap-1.5 rounded-2xl bg-[#DDF3EF] p-4">
-          <span className="font-bold text-[#0A4F4A]">Partenaire de la radio</span>
-          <span className="text-[13px] leading-relaxed text-[#23423F]">Votre communiqué arrive directement à la rédaction.</span>
+        <div className="-mx-5 flex flex-col gap-1 bg-ciel px-5 py-6 text-lg sm:mx-0">
+          <span className="font-semibold">Partenaire de la radio</span>
+          <span className="leading-relaxed">Votre communiqué arrive directement à la rédaction.</span>
         </div>
       )}
 
-      <button type="submit" className="min-h-13 rounded-full bg-nuit text-[15px] font-bold text-ecume hover:bg-nuit-2">
+      <button type="submit" className="min-h-14 rounded-[18px] bg-encre px-6 text-lg font-semibold text-white hover:bg-roi sm:self-start">
         Envoyer le communiqué
       </button>
     </form>

@@ -8,16 +8,14 @@ export const metadata: Metadata = {
 
 export default function Communiques() {
   return (
-    <div className="flex flex-1 flex-col bg-sable text-tapa">
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-6">
-        <header className="flex flex-col gap-2 px-1">
-          <h1 className="font-titre text-3xl font-extrabold leading-tight">Faire passer un communiqué</h1>
-          <p className="text-[15px] leading-relaxed text-tapa-2">
-            Une info pour les auditeurs ? Déposez votre texte, la rédaction le programme à l&apos;antenne.
-          </p>
-        </header>
-        <FormulaireCommunique />
-      </div>
+    <div className="mx-auto w-full max-w-6xl px-5 py-10 lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:px-10 lg:py-16">
+      <header>
+        <h1 className="large text-4xl sm:text-5xl">Faire passer un communiqué</h1>
+        <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">
+          Écrivez votre annonce comme vous la diriez. La rédaction la programme et l&apos;animateur la lit à l&apos;antenne.
+        </p>
+      </header>
+      <div className="mt-10 lg:mt-2"><FormulaireCommunique /></div>
     </div>
   );
 }
