@@ -8,12 +8,12 @@ import { EnregistrementSW } from "@/components/EnregistrementSW";
 export const metadata: Metadata = {
   title: {
     default: "Radio Tefana – en direct 24 h/24 depuis Faa'a",
-    template: "%s · Radio Tefana",
+    template: "%s – Radio Tefana",
   },
   description:
     "Écoutez Radio Tefana en direct 24 h/24, à Tahiti et partout dans le monde. Vidéo du studio, histoire de la radio, communiqués et dons.",
   applicationName: "Radio Tefana",
-  appleWebApp: { capable: true, title: "Tefana", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Tefana", statusBarStyle: "default" },
   icons: {
     icon: [{ url: "/icone-192.png", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B2A3A",
+  themeColor: "#00b3e3",
   width: "device-width",
   initialScale: 1,
 };
@@ -35,16 +35,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
-        />
-      </head>
-      <body className="flex min-h-dvh flex-col bg-nuit text-ecume">
+      <body className="flex min-h-dvh flex-col bg-white text-encre">
         <LecteurProvider>
           <EnTete />
           <main className="flex flex-1 flex-col">{children}</main>
